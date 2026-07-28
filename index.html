@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Engineer 2026 — Readiness Tracker</title>
+<meta name="description" content="A personal checklist for the AI Engineer skill stack in 2026. Tick what you know, see what's left.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400;12..96,75..100,700;12..96,75..100,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1EFF7;
+    --card:#FBFAFD;
+    --ink:#17161F;
+    --soft:#6B6880;
+    --line:#D6D2E4;
+    --violet:#4A2AD6;
+    --amber:#FFB020;
+    --radius:4px;
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:28px 28px;
+    background-position:-1px -1px;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(120% 70% at 50% 0%,transparent 40%,var(--paper) 100%);
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 96px;position:relative;z-index:1;}
+
+  /* ---------- header ---------- */
+  header{padding:56px 0 28px;}
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--soft);margin:0 0 14px;
+  }
+  h1{
+    font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;
+    font-weight:800;font-stretch:88%;
+    font-size:clamp(34px,7vw,60px);line-height:.98;letter-spacing:-.02em;
+    margin:0 0 16px;max-width:14ch;
+  }
+  h1 em{font-style:normal;color:var(--violet);}
+  .lede{margin:0;max-width:52ch;color:var(--soft);}
+
+  /* ---------- equalizer ---------- */
+  .eq{
+    position:relative;margin:36px 0 0;padding:18px 16px 10px;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  }
+  .eq-head{
+    display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--soft);margin-bottom:16px;
+  }
+  .eq-head b{color:var(--ink);font-weight:600;}
+  .lanes{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:6px;}
+  .avg{
+    position:absolute;left:0;right:0;height:0;border-top:1.5px dashed var(--amber);
+    bottom:26px;transition:bottom .5s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:2;
+  }
+  .avg span{
+    position:absolute;right:0;top:-9px;background:var(--amber);color:#2A1B00;
+    font-family:"IBM Plex Mono",monospace;font-size:9px;font-weight:600;
+    padding:1px 4px;border-radius:2px;letter-spacing:.06em;
+  }
+  .lane{
+    appearance:none;border:0;background:none;padding:0;cursor:pointer;
+    display:flex;flex-direction:column;justify-content:flex-end;font:inherit;color:inherit;
+  }
+  .well{
+    position:relative;height:104px;background:#E7E3F2;border-radius:2px;
+    display:flex;align-items:flex-end;overflow:hidden;
+  }
+  .fill{
+    width:100%;background:var(--violet);height:0;
+    transition:height .45s cubic-bezier(.2,.8,.2,1);
+  }
+  .lane.full .fill{background:#2FAE7A;}
+  .lane-n{
+    font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--soft);
+    text-align:center;padding-top:8px;height:26px;
+  }
+  .lane:hover .lane-n,.lane:focus-visible .lane-n{color:var(--violet);font-weight:600;}
+  .lane:hover .well,.lane:focus-visible .well{outline:1.5px solid var(--violet);outline-offset:2px;}
+  .lane-tip{
+    position:absolute;inset:auto 0 4px;text-align:center;
+    font-family:"IBM Plex Mono",monospace;font-size:9px;color:#fff;opacity:0;transition:opacity .2s;
+  }
+  .lane:hover .lane-tip{opacity:1;}
+
+  /* ---------- toolbar ---------- */
+  .bar{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    margin:26px 0 8px;
+  }
+  .filters{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:3px;}
+  .filters button{
+    appearance:none;border:0;background:none;cursor:pointer;
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--soft);padding:7px 12px;border-radius:2px;
+  }
+  .filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);}
+  .filters button:hover{color:var(--ink);}
+  .filters button[aria-pressed="true"]:hover{color:var(--paper);}
+  .acts{display:flex;gap:8px;}
+  .acts button{
+    appearance:none;cursor:pointer;background:none;border:1px solid var(--line);
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--soft);padding:8px 12px;border-radius:var(--radius);
+  }
+  .acts button:hover{border-color:var(--ink);color:var(--ink);}
+
+  /* ---------- sections ---------- */
+  .track{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    margin-top:14px;scroll-margin-top:16px;
+  }
+  .track[hidden]{display:none;}
+  .t-head{display:flex;align-items:baseline;gap:14px;padding:20px 22px 12px;}
+  .t-num{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--violet);
+    padding-top:4px;
+  }
+  .t-title{
+    font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;font-weight:700;font-stretch:88%;
+    font-size:21px;letter-spacing:-.01em;margin:0;flex:1;
+  }
+  .t-count{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--soft);white-space:nowrap;}
+  .t-rule{height:3px;background:#E7E3F2;margin:0 22px;}
+  .t-rule i{display:block;height:100%;background:var(--violet);width:0;transition:width .4s ease;}
+  .track.done .t-rule i{background:#2FAE7A;}
+  .t-note{
+    margin:12px 22px 0;padding-left:11px;border-left:2px solid var(--amber);
+    font-size:13px;color:var(--soft);
+  }
+  .items{
+    list-style:none;margin:0;padding:14px 16px 20px;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px;
+  }
+  .items li[hidden]{display:none;}
+  label.item{
+    display:flex;gap:10px;align-items:flex-start;padding:8px 8px;border-radius:2px;cursor:pointer;
+  }
+  label.item:hover{background:#F0EDF8;}
+  label.item input{position:absolute;opacity:0;width:0;height:0;}
+  .box{
+    flex:0 0 auto;width:17px;height:17px;margin-top:1px;border:1.5px solid #B6B0CC;border-radius:3px;
+    background:#fff;position:relative;transition:background .15s,border-color .15s;
+  }
+  .box::after{
+    content:"";position:absolute;left:5px;top:1px;width:4px;height:9px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg) scale(0);
+    transition:transform .15s cubic-bezier(.2,1.4,.4,1);
+  }
+  label.item input:checked+.box{background:var(--violet);border-color:var(--violet);}
+  label.item input:checked+.box::after{transform:rotate(42deg) scale(1);}
+  label.item input:focus-visible+.box{outline:2px solid var(--violet);outline-offset:2px;}
+  .txt{font-size:14px;transition:color .15s;}
+  label.item input:checked~.txt{color:var(--soft);text-decoration:line-through;text-decoration-color:#B6B0CC;}
+
+  footer{
+    margin-top:36px;font-family:"IBM Plex Mono",monospace;font-size:11px;
+    color:var(--soft);letter-spacing:.04em;text-align:center;line-height:1.9;
+  }
+  footer kbd{border:1px solid var(--line);border-radius:3px;padding:1px 5px;background:var(--card);}
+
+  @media (max-width:640px){
+    .well{height:76px;}
+    .lanes{gap:3px;}
+    .t-head{padding:16px 16px 10px;}
+    .t-rule,.t-note{margin-left:16px;margin-right:16px;}
+    .items{padding:10px 8px 16px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;}
+    html{scroll-behavior:auto;}
+  }
+  html{scroll-behavior:smooth;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Skill stack · updated for 2026</p>
+    <h1>Becoming an <em>AI&nbsp;Engineer</em></h1>
+    <p class="lede">Twelve tracks, one checkbox at a time. Tick what you already know — the lanes below show where you're strong and where the gaps are.</p>
+  </header>
+
+  <section class="eq" aria-label="Readiness by track">
+    <div class="eq-head">
+      <span>Readiness by track</span>
+      <span><b id="totalPct">0%</b> · <span id="totalCount">0 of 0 done</span></span>
+    </div>
+    <div class="lanes" id="lanes">
+      <div class="avg" id="avgLine"><span id="avgTag">avg 0%</span></div>
+    </div>
+  </section>
+
+  <div class="bar">
+    <div class="filters" role="group" aria-label="Filter items">
+      <button type="button" data-filter="all" aria-pressed="true">Everything</button>
+      <button type="button" data-filter="todo" aria-pressed="false">To learn</button>
+      <button type="button" data-filter="done" aria-pressed="false">Known</button>
+    </div>
+    <div class="acts">
+      <button type="button" id="exportBtn">Save a copy</button>
+      <button type="button" id="importBtn">Load a copy</button>
+      <button type="button" id="resetBtn">Clear all</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+  </div>
+
+  <main id="tracks"></main>
+
+  <footer>
+    Progress is stored in this browser only — nothing is sent anywhere.<br>
+    Switching machines? Use <kbd>Save a copy</kbd>, then <kbd>Load a copy</kbd>.
+  </footer>
+</div>
+
+<script>
+const TRACKS = [
+  { title:"Python", items:["Advanced Python","OOP","Async programming","Type hints","Pydantic"] },
+  { title:"LLM APIs", items:["OpenAI","Claude","Gemini","DeepSeek","Groq","Ollama"] },
+  { title:"Prompt Engineering", items:["Zero-shot","Few-shot","Chain of Thought (when appropriate)","Structured outputs","Function calling","JSON mode"] },
+  { title:"RAG", note:"The basics are table stakes. These are the parts that separate a demo from a system.",
+    items:["Chunking strategies","Embeddings","Hybrid search","Metadata filtering","Re-ranking","Parent document retrieval","Multi-query retrieval","Context compression"] },
+  { title:"Vector Databases", note:"Pick one to know deeply, stay conversant in the rest.",
+    items:["Pinecone","Weaviate","Chroma","pgvector","Milvus","Qdrant","Similarity search","Cosine similarity","HNSW","IVF","Indexing","Metadata filters"] },
+  { title:"LangChain / LangGraph", note:"Companies increasingly prefer LangGraph for production agents.",
+    items:["Chains","Retrievers","Memory","Agents","Tools","Multi-agent workflows","Human-in-the-loop","State graphs"] },
+  { title:"MCP (Model Context Protocol)", note:"A very hot skill in 2026.",
+    items:["MCP servers","MCP clients","Tool discovery","Resources","Prompts","Authentication"] },
+  { title:"AI Agents", items:["Planning","Reflection","Tool calling","Multi-agent systems","Agent orchestration","LangGraph","CrewAI","AutoGen","OpenAI Agents SDK"] },
+  { title:"Databases", items:["PostgreSQL","Redis","MongoDB","SQL"] },
+  { title:"Backend", items:["FastAPI","Flask","Authentication","REST APIs","WebSockets"] },
+  { title:"Deployment", items:["Docker","Kubernetes","AWS / GCP / Azure","GitHub Actions","Nginx"] },
+  { title:"Evaluation", note:"Where most people stop learning — and what hiring managers ask about.",
+    items:["RAGAS","DeepEval","LangSmith","Promptfoo","Hallucination detection","Latency measurement","Cost optimization"] }
+];
+
+const KEY = "ai-engineer-2026";
+const store = {
+  read(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } },
+  save(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} }
+};
+
+let checked = store.read();
+let filter = "all";
+
+const lanesEl = document.getElementById("lanes");
+const tracksEl = document.getElementById("tracks");
+const pad = n => String(n).padStart(2,"0");
+
+/* build lanes */
+TRACKS.forEach((t,i)=>{
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "lane";
+  b.dataset.i = i;
+  b.setAttribute("aria-label", `Jump to ${t.title}`);
+  b.innerHTML = `<div class="well"><div class="fill"></div><div class="lane-tip"></div></div><div class="lane-n">${pad(i+1)}</div>`;
+  b.addEventListener("click", ()=>{
+    document.getElementById("track-"+i).scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  lanesEl.appendChild(b);
+});
+
+/* build tracks */
+TRACKS.forEach((t,i)=>{
+  const sec = document.createElement("section");
+  sec.className = "track";
+  sec.id = "track-"+i;
+  const list = t.items.map((it,j)=>{
+    const id = `s${i}-i${j}`;
+    return `<li data-id="${id}"><label class="item">
+      <input type="checkbox" data-id="${id}" ${checked[id]?"checked":""}>
+      <span class="box" aria-hidden="true"></span><span class="txt">${it}</span>
+    </label></li>`;
+  }).join("");
+  sec.innerHTML = `
+    <div class="t-head">
+      <span class="t-num">${pad(i+1)}</span>
+      <h2 class="t-title">${t.title}</h2>
+      <span class="t-count"></span>
+    </div>
+    <div class="t-rule"><i></i></div>
+    ${t.note ? `<p class="t-note">${t.note}</p>` : ""}
+    <ul class="items">${list}</ul>`;
+  tracksEl.appendChild(sec);
+});
+
+/* state */
+tracksEl.addEventListener("change", e=>{
+  const cb = e.target.closest("input[type=checkbox]");
+  if(!cb) return;
+  if(cb.checked) checked[cb.dataset.id] = 1; else delete checked[cb.dataset.id];
+  store.save(checked);
+  render();
+});
+
+function render(){
+  let done = 0, total = 0, sum = 0;
+  TRACKS.forEach((t,i)=>{
+    const sec = document.getElementById("track-"+i);
+    const d = t.items.filter((_,j)=>checked[`s${i}-i${j}`]).length;
+    const n = t.items.length;
+    const pct = Math.round(d/n*100);
+    done += d; total += n; sum += pct;
+
+    sec.querySelector(".t-count").textContent = `${d}/${n}`;
+    sec.querySelector(".t-rule i").style.width = pct + "%";
+    sec.classList.toggle("done", d === n);
+
+    const lane = lanesEl.children[i+1]; // +1 skips the average line
+    lane.querySelector(".fill").style.height = pct + "%";
+    lane.querySelector(".lane-tip").textContent = pct > 22 ? pct + "%" : "";
+    lane.classList.toggle("full", d === n);
+    lane.title = `${t.title} — ${d} of ${n}`;
+
+    let shown = 0;
+    sec.querySelectorAll(".items li").forEach(li=>{
+      const isDone = !!checked[li.dataset.id];
+      const show = filter === "all" || (filter === "done") === isDone;
+      li.hidden = !show;
+      if(show) shown++;
+    });
+    sec.hidden = shown === 0;
+  });
+
+  document.getElementById("totalPct").textContent = Math.round(done/total*100) + "%";
+  document.getElementById("totalCount").textContent = `${done} of ${total} done`;
+  document.getElementById("avgTag").textContent = "avg " + Math.round(sum/TRACKS.length) + "%";
+  positionAvg();
+}
+
+/* the dashed line rides at the average of all twelve lanes */
+function positionAvg(){
+  const well = lanesEl.querySelector(".well");
+  if(!well) return;
+  const h = well.getBoundingClientRect().height;
+  const avg = TRACKS.reduce((a,t,i)=>a + t.items.filter((_,j)=>checked[`s${i}-i${j}`]).length/t.items.length*100,0)/TRACKS.length;
+  document.getElementById("avgLine").style.bottom = (26 + h*avg/100) + "px";
+}
+window.addEventListener("resize", positionAvg);
+
+/* filters */
+document.querySelectorAll(".filters button").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    filter = b.dataset.filter;
+    document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed", String(x === b)));
+    render(); positionAvg();
+  });
+});
+
+/* save / load / clear */
+document.getElementById("exportBtn").addEventListener("click", ()=>{
+  const blob = new Blob([JSON.stringify(checked,null,2)],{type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ai-engineer-2026-progress.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+document.getElementById("importBtn").addEventListener("click", ()=>document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change", e=>{
+  const f = e.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      checked = JSON.parse(r.result) || {};
+      store.save(checked);
+      document.querySelectorAll("input[type=checkbox]").forEach(cb=>cb.checked = !!checked[cb.dataset.id]);
+      render(); positionAvg();
+    }catch(err){
+      alert("That file isn't a saved progress file. Pick the JSON you downloaded with Save a copy.");
+    }
+  };
+  r.readAsText(f);
+  e.target.value = "";
+});
+document.getElementById("resetBtn").addEventListener("click", ()=>{
+  if(!confirm("Clear every checkbox? This can't be undone.")) return;
+  checked = {};
+  store.save(checked);
+  document.querySelectorAll("input[type=checkbox]").forEach(cb=>cb.checked = false);
+  render(); positionAvg();
+});
+
+render();
+positionAvg();
+</script>
+</body>
+</html>
